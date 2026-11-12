@@ -1,6 +1,6 @@
 # Bare metal C example for QEMU RISC-V "virt" machine with two harts (RV64IMAC)
 
-A two-hart version of [test-qemu-risc-v-virt](../test-qemu-risc-v-virt). Each hart runs its own image from its own private 2 MB region of RAM, and locks its own PMP (Physical Memory Protection, RISC-V's MPU) so it can only access its own region, a shared region and the devices it uses. If either hart touches the other hart's region, it gets an access fault, even in machine mode.
+Each hart runs its own image from its own private 2 MB region of RAM, and locks its own PMP (Physical Memory Protection, RISC-V's MPU) so it can only access its own region, a shared region and the devices it uses. If either hart touches the other hart's region, it gets an access fault, even in machine mode.
 
 - Hart 0 owns the UART and the PLIC. It runs the same Hello/World loop and interrupt cascade as the single-hart version, starts hart 1, and prints hart 1's messages.
 - Hart 1 uses no peripherals except the CLINT timer. It posts a message to a mailbox in the shared region every 3 seconds, and hart 0 prints it after each loop iteration (every 2 seconds), so hart 1's messages can appear up to 2 seconds late.
@@ -64,4 +64,3 @@ The addresses are set in `CMakeLists.txt`, which passes them to both the compile
 - QEMU's default `rv64` CPU implements many more extensions than RV64IMAC. That doesn't matter, since the compiler only emits RV64IMAC instructions (check with `riscv64-unknown-elf-objdump -d build/core0.elf`)
 - If you want to read UART messages from a /dev file, replace the `-serial` option in `CMakeLists.txt` with `-serial pty`, then run `screen /dev/pts/?` where ? is the value given by QEMU
 - The linker warns that each image "has a LOAD segment with RWX permissions". That's expected, since `linker.ld` puts code and data in one segment, as in the single-hart version
-- See [test-qemu-risc-v-virt](../test-qemu-risc-v-virt) for how the code maps to the Arm version, and for the compiler flags you'd need with Ubuntu's `riscv64-linux-gnu-gcc` instead
