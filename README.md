@@ -7,9 +7,7 @@ Each hart runs its own image from its own private 2 MB region of RAM, and locks 
 
 ## Prerequisites
 
-```
-sudo apt install gcc-riscv64-unknown-elf qemu-system-riscv cmake gdb-multiarch
-```
+Run `sudo apt install qemu-system-riscv cmake gdb-multiarch`, and put xPack's `riscv-none-elf-gcc` toolchain on your `PATH`, as in the single-hart version.
 
 ## Build and run
 
@@ -61,6 +59,6 @@ The addresses are set in `CMakeLists.txt`, which passes them to both the compile
 
 ## Notes
 
-- QEMU's default `rv64` CPU implements many more extensions than RV64IMAC. That doesn't matter, since the compiler only emits RV64IMAC instructions (check with `riscv64-unknown-elf-objdump -d build/core0.elf`)
+- QEMU's default `rv64` CPU implements many more extensions than RV64IMAC. That doesn't matter, since the compiler only emits RV64IMAC instructions (check with `riscv-none-elf-objdump -d build/core0.elf`)
 - If you want to read UART messages from a /dev file, replace the `-serial` option in `CMakeLists.txt` with `-serial pty`, then run `screen /dev/pts/?` where ? is the value given by QEMU
 - The linker warns that each image "has a LOAD segment with RWX permissions". That's expected, since `linker.ld` puts code and data in one segment, as in the single-hart version

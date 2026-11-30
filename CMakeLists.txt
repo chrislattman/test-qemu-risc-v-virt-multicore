@@ -1,9 +1,9 @@
 cmake_minimum_required(VERSION 3.27)
 
 # Cross compiler for bare metal RISC-V (must be set before project()).
-# See the README for using Ubuntu's riscv64-linux-gnu-gcc instead
-set(CMAKE_C_COMPILER riscv64-unknown-elf-gcc)
-set(CMAKE_ASM_COMPILER riscv64-unknown-elf-gcc)
+# xPack's riscv-none-elf-gcc (see the README)
+set(CMAKE_C_COMPILER riscv-none-elf-gcc)
+set(CMAKE_ASM_COMPILER riscv-none-elf-gcc)
 set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)
 
 project(baremetal C ASM)
